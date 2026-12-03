@@ -1,0 +1,37 @@
+{
+  "mode": "upgrade",
+  "sessionId": "27f865cc-78b3-428d-90d0-6d51c9526188",
+  "recordedAt": "2026-12-04T00:44:00+01:00",
+  "assertions": [
+    {
+      "name": "tsc-no-emit",
+      "passed": true,
+      "detail": "TypeScript 7 compiler passes with the TypeScript 6 compatibility API for lint tooling."
+    },
+    {
+      "name": "production-build",
+      "passed": true,
+      "detail": "Next.js 16 production build and postbuild RSS generation pass."
+    },
+    {
+      "name": "home-route",
+      "passed": true,
+      "detail": "HTTP 200; canonical GitHub, LinkedIn, and X links rendered."
+    },
+    {
+      "name": "blog-route",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "about-route",
+      "passed": true,
+      "detail": "HTTP 200; canonical social links rendered."
+    },
+    {
+      "name": "post-route",
+      "passed": true,
+      "detail": "HTTP 200; Discuss on X and View on GitHub links point to the expected post."
+    }
+  ]
+}

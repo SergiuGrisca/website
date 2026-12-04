@@ -224,6 +224,9 @@ importers:
       image-size:
         specifier: 2.3.0
         version: 2.3.0
+      katex:
+        specifier: 0.16.47
+        version: 0.16.47
       next:
         specifier: 16.5.0
         version: 16.5.0(@babel/core@7.29.17)(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

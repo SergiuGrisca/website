@@ -1,0 +1,32 @@
+{
+  "mode": "upgrade",
+  "sessionId": "27f865cc-78b3-428d-90d0-6d51c9526188",
+  "recordedAt": "2026-12-03T23:58:00+01:00",
+  "assertions": [
+    {
+      "name": "tsc-no-emit",
+      "passed": true,
+      "detail": "Passed after Contentlayer generated its type files; initial run had only missing generated-module errors."
+    },
+    {
+      "name": "production-build",
+      "passed": false,
+      "detail": "Pre-existing Contentlayer/Node 24 incompatibility: generated module uses an import assertion that the runtime rejects."
+    },
+    {
+      "name": "home-route",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "blog-route",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "about-route",
+      "passed": true,
+      "detail": "HTTP 200"
+    }
+  ]
+}

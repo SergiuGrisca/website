@@ -1,0 +1,6 @@
+allowBuilds:
+  contentlayer2: true
+  esbuild: true
+  protobufjs: true
+minimumReleaseAgeExclude:
+  - prettier@3.10.2

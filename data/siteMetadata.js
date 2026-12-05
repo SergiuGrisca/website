@@ -3,7 +3,8 @@ const siteMetadata = {
   title: 'Sergiu Grisca',
   author: 'Sergiu Grisca',
   headerTitle: 'Sergiu Grisca - personal website',
-  description: 'Sergiu Grisca personal website and blog',
+  description:
+    'Sergiu Grisca is a software developer at Kuama Srl. Explore his web and mobile projects and notes on building software.',
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.serjdev.com',

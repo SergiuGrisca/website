@@ -6,27 +6,19 @@ export const metadata = genPageMetadata({ title: 'Projects' })
 
 export default function Projects() {
   return (
-    <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            Projects
-          </h1>
-        </div>
-        <div className="container py-12">
-          <div className="-m-4 flex flex-wrap">
-            {projectsData.map((d) => (
-              <Card
-                key={d.title}
-                title={d.title}
-                description={d.description}
-                imgSrc={d.imgSrc}
-                href={d.href}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </>
+    <div className="page-stack">
+      <section className="page-hero">
+        <h1>Projects</h1>
+        <p>
+          A selection of websites and product work shaped through close collaboration, strong visual
+          systems, and production-ready engineering.
+        </p>
+      </section>
+      <section className="projects-list" aria-label="Selected projects">
+        {projectsData.map((project) => (
+          <Card key={project.title} {...project} />
+        ))}
+      </section>
+    </div>
   )
 }

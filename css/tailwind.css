@@ -363,6 +363,17 @@ svg {
   line-height: 1;
 }
 
+.toolkit__groups {
+  display: grid;
+  gap: 20px;
+}
+
+.toolkit__groups h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
 .toolkit__list {
   display: flex;
   flex-wrap: wrap;
@@ -382,100 +393,12 @@ svg {
   font-weight: 600;
 }
 
-.home-tabs {
-  display: block;
-}
-
-.home-tabs__heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 30px;
-  margin-bottom: 50px;
-}
-
-.home-tabs h2 {
-  margin: 0;
+.recent-writing h2 {
+  margin: 0 0 50px;
   font-size: clamp(32px, 4vw, 56px);
   font-weight: 600;
   letter-spacing: -0.055em;
   line-height: 1.05;
-}
-
-.home-tabs__list {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-}
-
-.home-tabs__list [data-slot='tabs-tab'] {
-  padding: 9px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.home-tabs__list [data-slot='tabs-tab'][data-selected] {
-  background: var(--foreground);
-  color: var(--background);
-}
-
-.home-tabs__panel {
-  min-width: 0;
-}
-
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.work-card {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background: var(--surface);
-}
-
-.work-card__image {
-  position: relative;
-  display: block;
-  aspect-ratio: 1.45;
-  overflow: hidden;
-  background: var(--surface-strong);
-}
-
-.work-card__image img {
-  object-fit: contain;
-}
-
-.work-card__body {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 26px;
-}
-
-.work-card h3 {
-  margin: 0 0 10px;
-  font-size: 27px;
-  letter-spacing: -0.04em;
-}
-
-.work-card__body p:last-child {
-  max-width: 450px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.65;
 }
 
 .round-link {
@@ -568,81 +491,6 @@ svg {
   color: var(--muted);
   font-size: 19px;
   line-height: 1.55;
-}
-
-.projects-list {
-  display: flex;
-  flex-direction: column;
-  gap: 70px;
-}
-
-.project-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
-  gap: 36px;
-  align-items: end;
-  padding-bottom: 70px;
-  border-bottom: 1px solid var(--line);
-}
-
-.project-card:nth-child(even) {
-  grid-template-columns: minmax(300px, 0.6fr) minmax(0, 1.4fr);
-}
-
-.project-card:nth-child(even) .project-card__visual {
-  order: 2;
-}
-
-.project-card__visual {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1.55;
-  border-radius: 30px;
-  background: var(--surface);
-}
-
-.project-card__visual > a {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.project-card__image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.project-card__content {
-  display: flex;
-  min-height: 100%;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 28px;
-  padding-block: 15px;
-}
-
-.project-card h2 {
-  margin: 14px 0;
-  font-size: clamp(40px, 5vw, 64px);
-  letter-spacing: -0.06em;
-  line-height: 0.95;
-}
-
-.project-card__content p:last-child {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.65;
-}
-
-.project-card__link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  font-weight: 700;
 }
 
 .blog-list {
@@ -803,8 +651,7 @@ svg {
 }
 
 .writing-row h3 a:hover,
-.blog-card h2 a:hover,
-.project-card__link:hover {
+.blog-card h2 a:hover {
   color: var(--accent);
 }
 
@@ -847,17 +694,8 @@ svg {
     min-height: 320px;
   }
 
-  .project-card,
   .about-hero,
   .toolkit {
-    grid-template-columns: 1fr;
-  }
-
-  .project-card:nth-child(even) .project-card__visual {
-    order: 0;
-  }
-
-  .project-card:nth-child(even) {
     grid-template-columns: 1fr;
   }
 
@@ -913,27 +751,6 @@ svg {
     height: 148px;
   }
 
-  .home-tabs__heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .home-tabs__list {
-    width: 100%;
-  }
-
-  .home-tabs__list [data-slot='tabs-tab'] {
-    flex: 1;
-  }
-
-  .work-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .work-card__body {
-    padding: 21px;
-  }
-
   .writing-row,
   .blog-card {
     grid-template-columns: 1fr;
@@ -951,15 +768,6 @@ svg {
 
   .page-hero h1 {
     font-size: clamp(54px, 16vw, 76px);
-  }
-
-  .project-card {
-    gap: 22px;
-    padding-bottom: 45px;
-  }
-
-  .project-card__visual {
-    border-radius: 20px;
   }
 
   .site-footer__bottom {

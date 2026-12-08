@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@ui-sdk/react/button'
 import { usePathname } from 'next/navigation'
 import { formatDate } from 'pliny/utils/formatDate.js'
 import { CoreContent } from 'pliny/utils/contentlayer.js'
@@ -25,36 +26,34 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
   const nextPage = currentPage + 1 <= totalPages
 
   return (
-    <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-      <nav className="flex justify-between">
-        {!prevPage && (
-          <button className="cursor-auto disabled:opacity-50" disabled={!prevPage}>
-            Previous
-          </button>
-        )}
-        {prevPage && (
-          <Link
-            href={currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`}
-            rel="prev"
-          >
-            Previous
-          </Link>
-        )}
-        <span>
-          {currentPage} of {totalPages}
-        </span>
-        {!nextPage && (
-          <button className="cursor-auto disabled:opacity-50" disabled={!nextPage}>
-            Next
-          </button>
-        )}
-        {nextPage && (
-          <Link href={`/${basePath}/page/${currentPage + 1}`} rel="next">
-            Next
-          </Link>
-        )}
-      </nav>
-    </div>
+    <nav className="pagination" aria-label="Blog pagination">
+      {prevPage ? (
+        <Button
+          render={
+            <Link
+              href={
+                currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`
+              }
+              rel="prev"
+            />
+          }
+        >
+          ← Newer
+        </Button>
+      ) : (
+        <span />
+      )}
+      <span>
+        {currentPage} / {totalPages}
+      </span>
+      {nextPage ? (
+        <Button render={<Link href={`/${basePath}/page/${currentPage + 1}`} rel="next" />}>
+          Older →
+        </Button>
+      ) : (
+        <span />
+      )}
+    </nav>
   )
 }
 
@@ -67,50 +66,39 @@ export default function ListLayoutWithTags({
   const displayPosts = initialDisplayPosts.length > 0 ? initialDisplayPosts : posts
 
   return (
-    <>
-      <div>
-        <div className="pt-6 pb-6">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:hidden sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            {title}
-          </h1>
-        </div>
-        <div className="flex sm:space-x-24 xl:px-[10vw]">
-          <div>
-            <ul>
-              {displayPosts.map((post) => {
-                const { path, date, title, summary } = post
-                return (
-                  <li key={path} className="py-5">
-                    <article className="flex flex-col space-y-2 xl:space-y-0">
-                      <dl>
-                        <dt className="sr-only">Published on</dt>
-                        <dd className="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
-                          <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
-                        </dd>
-                      </dl>
-                      <div className="space-y-3">
-                        <div>
-                          <h2 className="text-2xl leading-8 font-bold tracking-tight">
-                            <Link href={`/${path}`} className="text-gray-900 dark:text-gray-100">
-                              {title}
-                            </Link>
-                          </h2>
-                        </div>
-                        <div className="prose max-w-none text-gray-500 dark:text-gray-400">
-                          {summary}
-                        </div>
-                      </div>
-                    </article>
-                  </li>
-                )
-              })}
-            </ul>
-            {pagination && pagination.totalPages > 1 && (
-              <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
-            )}
-          </div>
-        </div>
-      </div>
-    </>
+    <div className="page-stack">
+      <section className="page-hero page-hero--blog">
+        <p className="eyebrow">Writing / Ideas &amp; field notes</p>
+        <h1>{title}</h1>
+        <p>Practical notes on frontend engineering, tools, and building better interfaces.</p>
+      </section>
+      <section className="blog-list" aria-label="Blog posts">
+        {displayPosts.map((post) => (
+          <article className="blog-card" key={post.path}>
+            <div className="blog-card__body">
+              <p className="blog-card__meta">
+                <time dateTime={post.date}>{formatDate(post.date, siteMetadata.locale)}</time>
+              </p>
+              <h2>
+                <Link href={`/${post.path}`}>{post.title}</Link>
+              </h2>
+              <p>{post.summary}</p>
+            </div>
+            <Button
+              className="round-link"
+              render={<Link href={`/${post.path}`} />}
+              aria-label={`Read ${post.title}`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-5-5 5 5-5 5" />
+              </svg>
+            </Button>
+          </article>
+        ))}
+      </section>
+      {pagination && pagination.totalPages > 1 && (
+        <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
+      )}
+    </div>
   )
 }

@@ -3,7 +3,8 @@ const siteMetadata = {
   title: 'Sergiu Grisca',
   author: 'Sergiu Grisca',
   headerTitle: 'Sergiu Grisca - personal website',
-  description: 'Sergiu Grisca personal website and blog',
+  description:
+    'Sergiu Grisca is a software developer at Kuama Srl. Explore his web and mobile projects and notes on building software.',
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'https://www.serjdev.com',
@@ -11,9 +12,8 @@ const siteMetadata = {
   siteLogo: '/static/images/logo.png',
   // socialBanner: '/static/images/twitter-card.png',
   // mastodon: 'https://mastodon.social/@mastodonuser',
-  email: 'sergiu.grisca.jr@gmail.com',
   github: 'https://github.com/SergiuGrisca',
-  x: 'https://x.com/sergiu_grisca',
+  x: 'https://x.com/SergiuGrisca',
   //facebook: 'https://www.facebook.com/sergiu.grisca.1',
   // youtube: 'https://youtube.com',
   linkedin: 'https://www.linkedin.com/in/sergiu-grisca/',

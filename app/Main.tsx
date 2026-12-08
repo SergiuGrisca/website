@@ -1,85 +1,84 @@
-import Link from '@/components/Link'
-import siteMetadata from '@/data/siteMetadata'
-import { formatDate } from 'pliny/utils/formatDate.js'
-import NewsletterForm from 'pliny/ui/NewsletterForm.js'
+import { Button } from '@ui-sdk/react/button'
+import RecentWriting from '@/components/RecentWriting'
+import Image from 'next/image'
+import Link from 'next/link'
 
-const MAX_DISPLAY = 5
+interface Post {
+  slug: string
+  date: string
+  title: string
+  summary?: string
+}
 
-export default function Home({ posts }) {
+const technologyGroups = [
+  { name: 'Web', technologies: ['React', 'Next.js', 'TypeScript'] },
+  { name: 'Mobile', technologies: ['Flutter'] },
+  { name: 'Backend & data', technologies: ['Node.js', 'Prisma', 'Drizzle', 'MySQL', 'PostgreSQL'] },
+  { name: 'Testing & delivery', technologies: ['Vitest', 'CI/CD'] },
+]
+
+export default function Home({ posts }: { posts: Post[] }) {
   return (
-    <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            Latest
+    <div className="page-stack">
+      <section className="hero">
+        <div className="hero__copy">
+          <p className="eyebrow">Sergiu Grisca · Software developer</p>
+          <h1>
+            I build <span>web and mobile products.</span>
           </h1>
-          <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
-            {siteMetadata.description}
+          <p className="hero__intro">
+            I’m a software developer at{' '}
+            <a className="font-semibold underline underline-offset-4" href="https://kuama.it/">
+              Kuama Srl
+            </a>
+            . I work with clients and teams to decide what’s worth building, then contribute across
+            mobile apps, web interfaces, backends, and databases.
           </p>
+          <div className="hero__actions">
+            <Button className="button button--primary" render={<Link href="/about" />}>
+              About me
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-5-5 5 5-5 5" />
+              </svg>
+            </Button>
+            <Button className="button button--quiet" render={<Link href="/blog" />}>
+              Read my blog
+            </Button>
+          </div>
         </div>
-        <ul className="divide-y divide-gray-200 dark:divide-gray-700">
-          {!posts.length && 'No posts found.'}
-          {posts.slice(0, MAX_DISPLAY).map((post) => {
-            const { slug, date, title, summary } = post
-            return (
-              <li key={slug} className="py-12">
-                <article>
-                  <div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
-                    <dl>
-                      <dt className="sr-only">Published on</dt>
-                      <dd className="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
-                        <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
-                      </dd>
-                    </dl>
-                    <div className="space-y-5 xl:col-span-3">
-                      <div className="space-y-6">
-                        <div>
-                          <h2 className="text-2xl leading-8 font-bold tracking-tight">
-                            <Link
-                              href={`/blog/${slug}`}
-                              className="text-gray-900 dark:text-gray-100"
-                            >
-                              {title}
-                            </Link>
-                          </h2>
-                        </div>
-                        <div className="prose max-w-none text-gray-500 dark:text-gray-400">
-                          {summary}
-                        </div>
-                      </div>
-                      <div className="text-base leading-6 font-medium">
-                        <Link
-                          href={`/blog/${slug}`}
-                          className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-                          aria-label={`Read more: "${title}"`}
-                        >
-                          Read more &rarr;
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              </li>
-            )
-          })}
-        </ul>
-      </div>
-      {posts.length > MAX_DISPLAY && (
-        <div className="flex justify-end text-base leading-6 font-medium">
-          <Link
-            href="/blog"
-            className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
-            aria-label="All posts"
-          >
-            All Posts &rarr;
-          </Link>
+
+        <div className="hero__visual" aria-hidden="true">
+          <Image
+            src="/static/images/brand-mark.png"
+            alt=""
+            width={188}
+            height={586}
+            sizes="(max-width: 640px) 48px, 72px"
+            className="hero__mark"
+            preload
+          />
         </div>
-      )}
-      {siteMetadata.newsletter?.provider && (
-        <div className="flex items-center justify-center pt-4">
-          <NewsletterForm />
+      </section>
+
+      <RecentWriting posts={posts} />
+
+      <section className="toolkit" aria-labelledby="toolkit-heading">
+        <div>
+          <h2 id="toolkit-heading">Technologies I work with</h2>
         </div>
-      )}
-    </>
+        <div className="toolkit__groups">
+          {technologyGroups.map(({ name, technologies }) => (
+            <div key={name}>
+              <h3>{name}</h3>
+              <ul className="toolkit__list">
+                {technologies.map((technology) => (
+                  <li key={technology}>{technology}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   )
 }
